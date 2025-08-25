@@ -1,0 +1,96 @@
+.container_formulario{
+
+    max-width: 500px;
+    padding: 20px 12px 10px 20px;
+    font:13px Arial, helvetica, sans-serif;
+    margin: auto;
+}
+
+.container_formulario label{
+    display:block;
+    margin: 0px 0px 15px  0px;
+}
+.container_formulario label > span{
+    width: 80px;
+    font-weight: block;
+    float: left;
+    padding-top: 8px;
+    padding-right: 5px;
+}
+
+#CEP {
+    float: none;
+}
+
+.container_formulario span.required{
+    color:red
+}
+
+.container_formulario input.caixa_texto,
+#UFid {
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box; 
+    -moz-box-sizing: border-box;
+    border: 1px solid #C2C2C2;
+    -webkit-border-radius 3px;
+    padding: 5px;
+    outline: none;
+}
+
+.container_formulario .caixa_texto:focus,
+#UFid:focus
+{
+    border:1px solid #0C0;
+}
+
+.container_formulario input[type-text] {
+width: 75% ;
+}
+
+#cidadeid {
+width: 30%;
+}
+
+#senhaid {
+    width: 30%;
+}
+
+#copid {
+width: 20%;
+}
+
+#nascimentoid {
+width: 30% ;
+}
+
+.container_formulario input[type-emall] {
+width: 75%;
+}
+
+/*
+#itens_esquerda {float: left; width: 30%; }
+#itens_meio {float: left; width: 30%; }
+#itens_direita {float: left; width: 40%; }
+*/
+
+.container_formulario input [type=subimit],
+.container_formulario input [type=reset]{
+    border:none;
+    padding: 8px 15px 8px 15px;
+    background: #FF8500;
+    color: #fff;
+    border-radius: 3px;
+    cursor: pointer
+
+}
+.container_formulario input[type=submit]:hover,
+.container_formulario input[type=reset]:hover{
+    background: #EA7B00;
+    color: #fff;
+}
+
+h1 {
+    text-align: center;
+    font-family: arial;
+    font-size: 1.5em
+} 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>- - Formulário Contato - -</title>
+    <link rel="stylesheet" href="css/estilo.css" type="text/css">
+    <scrpt src="script/jquery-3.7.1.min.js"></scrpt>
+</head>
+<body>
+    <header>
+        <h1>Formulário Contato</h1>
+    </header>
+    <section id="container_formulario">
+       <form action="="></form>
+        <fieldset>
+            <legend>Dados Pessoais</legend>
+<!--PESSOA FÍSICA OU JURÍDICA-->
+<label for="pessoa">
+    <input type="radio" name="pessoa" id="pessoaid" value="fisica" required>
+    Pessoa Física&nbsp;&nbsp;
+    <input type="radio" name="pessoa" id="pessoaid" value="juridica" required>
+    Pessoa Jurídica
+    </label>
+
+    <!-- NOME DE USUÁRIO-->
+    <label for="nome">
+        <span>Nome</span><span class="asterisco">*</span>
+        <input type="text" name="nome" id="nomeid" class="caixa_texto" placeholder="Nome Completo" required>
+     </label>    
+
+     <!-- EMAIL DO USUÁRIO-->
+    <label for="email">
+        <span>Email</span><span class="asterisco">*</span>
+        <input type="email" name="email" id="emailid" class="caixa_texto" placeholder="nome@mal.com" required>
+     </label>
+
+    <!-- LOGRADOURO DO USUÁRIO-->
+    <label for="endereço">
+        <span>Nome</span><span class="asterisco">*</span>
+        <input type="text" name="endereço" id="enderecoid" class="caixa_texto" placeholder="Rua / Av. / Alameda" required>
+     </label>
+
+<!-- BAIRRO DO USUÁRIO-->
+<label for="bairro">
+    <span>Bairro</span><span class="asterisco">*</span>
+    <input type="text" name="bairro" id="bairroid" class="caixa_texto" placeholder="Pq / Jd / Vila" required>
+ </label>
+
+ <!-- CIDADE DO USUÁRIO-->
+ <label for="cidade">
+    <span>cidade</span><span class="asterisco">*</span>
+    <input type="text" name="cidade" id="cidadeid" class="caixa_texto" placeholder="caixa-texto" required>
+ &nbsp;&nbsp;
+
+ <select name="UF" id="UFid">
+    <option value="AC">AC</option>
+    <option value="AL">AL</option>
+    <option value="AM">AM</option>
+    <option value="AP">AP</option>
+    <option value="BA">BA</option>
+    <option value="CE">CE</option>
+    <option value="DF">DF</option>
+    <option value="ES">ES</option>
+    <option value="GO">GO</option>
+    <option value="MA">MA</option>
+    <option value="MG">MG</option>
+    <option value="MS">MS</option>
+    <option value="MT">MT</option>
+    <option value="PA">PA</option>
+    <option value="PB">PB</option>
+    <option value="PE">PE</option>
+    <option value="PI">PI</option>
+    <option value="PR">PR</option>
+    <option value="RJ">RJ</option>
+    <option value="RN">RN</option>
+    <option value="RO">RO</option>
+    <option value="RR">RR</option>
+    <option value="RS">RS</option>
+    <option value="SE">SE</option>
+    <option value="SP">SP</option>
+    <option value="TO">TO</option>
+
+ </select>
+ <span id="CEP"></span class="asterisco"></span></span>
+ <input type="text" name="cep" id="cepid" class="caixa_texto" placeholder="xxxxx-xxx" pattern="[0-9]{8}" required maxlength="8">
+<label>
+
+    </fieldset>
+    <p>
+        <input type="submit" value="Enviar" class="submit">
+        <input ype="resset" value="Apagar" class="reset">
+    </p>
+</form>
+</section>
+</body>
+</html>

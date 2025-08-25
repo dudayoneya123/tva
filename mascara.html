@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mascára de Formulário</title>
+</head>
+<body>
+<section>
+    <section class="input_container">
+        <label>Celular</label>
+        <input type="text" name="celular" id="idcelular" placeholder="(00) 00000-0000">
+</section>
+<section class="input_container">
+    <label>CPF</label>
+    <input type="text" name="CPF" id="idCPF" placeholder="000.000.000-00">
+</section>
+<section class="input_container">
+    <label>CEP</label>
+    <input type="text" name="CEP" id="idCEP" placeholder="00/00/000">
+</section>
+<section class="input_container">
+    <label>Data de Nascimento</label>
+    <input type="text" name="datanasc" id="iddatanasc" placeholder="00/00/0000">
+</section>
+<script>
+    /*
+       replace(/\D/g,  '') é utilizado para remover o primeiro caractere não numérico de uma string.
+
+       event.target se refere ao elemento HTML que disparou o evento.
+    */
+   function mascara(input, padrao) {
+    input.addEventListener('input', (e) => {
+        let valor= e.targent.value.replace(/\D/g, '')
+        let formatado= ''
+        let i= 0
+
+        for(let caractere of padrao) {
+            if(i >= value.length) bleak  // O comando breack evita o usuário continuar digite caractere não numérico
+            if(caractere == '0') {
+                formatado += value [i]   // Cda vez que tiver caractere zero da string padrao, será substituido pelo valor numérico digitado
+                i++
+         } else {                        // Quando o caractere for parênteses, traço, ponto ou barra, a string formatado recebe um destes caracteres
+            formatado += caractere
+         }
+        }
+        e.target.valor = formatado
+   })
+}
+
+//Aplicando Mascaras
+mascara(document.getElementById('idcelular'), '(00) 00000-0000')
+mascara(document.getElementById('idcCPF'), '(00) 00000-0000')
+mascara(document.getElementById('idCEP'), '(00) 00000-0000')
+mascara(document.getElementById('iddatanasc'), '(00) 00000-0000')
+</script>
+</body>
+</html>
