@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charse="UTF-8">
+    <title>Geo Localização</title>
+    <link rel="stylesheet" href="css/estilo_geo.css">
+</head>
+<body>
+    <header>
+        <h1 id="titulo"> Mapa com Geolocalização</h1>
+    </header>
+    <section id="frase">Clique no botão para mostrar sua Localização no mapa</section>
+    <button onclick="obterLocalizaçao()"> Mostrar Localização</button>
+    <section id="mapa"></section>
+    <script>
+        let mapa, marcador
+
+        function pnterLocalizacao () {
+            if(navigator.geolocation) { // se o navegador suporta Geo Localização
+                navigator.geolocation.getCurrentPosition(mostraPosicao, mostraErro)
+                document.getElementById ('frase').textContent = "Obtendo localização..."      
+        } else {
+            document.getElementById ('frase').textContent = "Geo Localização não suportada"
+        }
+        }
+
+        function mostraPosicao(posicao) {
+            const latitude= posicao.coords.latitudeconst 
+            const longitude = posicao.coords.longitude
+            document.getElementById('frase').textContent = 'Latitude : ${latitude}, Longitude : $(longitude)'
+            mostraMapa(latitude, longitude)
+        }
+
+        function mostraErro(error) {
+            let mensagem = "Erro ao obter localização"
+            if(error.code == error.PERMISSION_DENIED) {
+                mensagem = "Permissão negada"
+            } else if (error.code == error.POSITION_UNAVATLABLE) {
+                mensagem ="Localização indiponível"
+            } else if (error.code == error.TIMEOUT) {
+               mensagem  = "Tempo esgotado"
+               document.getElementById('frase').textContent = mensagem
+            }
+        }
+
+        function mostraMapa(lat, long) {
+            if(!mapa) {  // Se ainda não há mapa no section id="mapa" então mostrar o mapa Google
+              mapa = new google.maps.Map(document.getElementById('mapa'), {
+                center: {lat, long},   // Centralizar o Google Maps no navegador 
+                zoom: 15   // 15 níveis de zoom 
+              })
+            marcador = new google.maps.Marker ({     // Google map maker é o balãozinhp (marcador) vermelho do Google Maps
+                position: {lat, long},
+                map: mapa, 
+                title: "Você está aqui!"
+            })
+        } else {
+            mapa.setCenter({let, long})
+            marcador.setPosition({let, long})
+        }
+        }
+     </script>
+     <!--Substitua 'SUA_CHAEVE_API' pela sua chave da API do Google Maps-->
+     <script async defer src="https://maps.googleapis.com/maps/api/js?key=SUA_CHAVE_API"></script>
+</body>
+</html>
